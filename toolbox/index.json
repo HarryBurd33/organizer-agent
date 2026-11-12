@@ -106,7 +106,7 @@
       "purpose": "Operating procedure, recovery, checks and learned corrections",
       "kind": "playbook",
       "location": "PLAYBOOK.md",
-      "version": "e486dd1925d9a6ee0866a6953a4fd2b6c589e88657b9051f2c6aa836a50afb2e",
+      "version": "dfbde05e60d8809574b63ea08d148dfbd9a1d9376c580ac3408337250484dee3",
       "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
       "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
       "dependencies": [
@@ -116,9 +116,9 @@
       ],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": []
       },
@@ -190,15 +190,15 @@
       "purpose": "Manual execution configuration and capability observations",
       "kind": "configuration",
       "location": "agent.json",
-      "version": "016d8e85af8e0072360147db529a219a2d1c1a0ee3688fedd933eb96ef54c26f",
+      "version": "331107e790718ae0ecd0d5cc98a65ff46707428ef58c3394686e06b8c64fc4a5",
       "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
       "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
       "dependencies": [],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": []
       },
@@ -214,15 +214,15 @@
       "purpose": "Typed command contracts, effects, errors and units",
       "kind": "reference",
       "location": "docs/TOOLS.md",
-      "version": "09852fb580d28d9eaf89ad04fdb497b4eee888cb6eb2e7b9951a86e9cc25242e",
+      "version": "367b51206e76d88ab71226ea4350eec5901d1942606312ff6942cb1c1c561fa3",
       "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
       "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
       "dependencies": [],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": []
       },
@@ -304,23 +304,21 @@
       "purpose": "Compiler release version for invalidating previous generations",
       "kind": "script",
       "location": "organizer_lib/__init__.py",
-      "version": "595b3772a736d7781f328728f8164905e145de2278fc59f77a07d4057c8c28a5",
+      "version": "fb6427d9ab91cb5b7433688a8289341ffe55c4e96fbf19fda8763104cb39e91c",
       "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
       "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
       "dependencies": [],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/tests.txt",
-          "runs/build/verification.json",
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": [
           {
             "role": "source",
             "location": "organizer_lib/__init__.py",
-            "sha256": "595b3772a736d7781f328728f8164905e145de2278fc59f77a07d4057c8c28a5"
+            "sha256": "fb6427d9ab91cb5b7433688a8289341ffe55c4e96fbf19fda8763104cb39e91c"
           }
         ]
       },
@@ -429,7 +427,7 @@
       "purpose": "Local UTF-8, DOCX and PDF extraction with limits",
       "kind": "script",
       "location": "organizer_lib/extract.py",
-      "version": "8ba6ddd421ae6f2200c02ea3417aa7007c3ecfc848c2daaa140445f1d1de9206",
+      "version": "9620b5ed82c64a7e4943853301992b38a845a5042e57eb47989b1392fc1d6114",
       "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
       "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
       "dependencies": [
@@ -438,17 +436,15 @@
       ],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/tests.txt",
-          "runs/build/verification.json",
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": [
           {
             "role": "source",
             "location": "organizer_lib/extract.py",
-            "sha256": "8ba6ddd421ae6f2200c02ea3417aa7007c3ecfc848c2daaa140445f1d1de9206"
+            "sha256": "9620b5ed82c64a7e4943853301992b38a845a5042e57eb47989b1392fc1d6114"
           }
         ]
       },
@@ -472,7 +468,7 @@
       "purpose": "Allowlisted inventory, stable sections, topic compilation and atomic generations",
       "kind": "script",
       "location": "organizer_lib/library.py",
-      "version": "51effe6bbf41fb8c7d81f46666bcf9c0eeb8a89eeaa7fa40d6e6d7f2434dce61",
+      "version": "089cad8bfc0da3eeb0ca1431661d54c3c0fea7845b3e540476f9178be2b2cac1",
       "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
       "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
       "dependencies": [
@@ -482,17 +478,15 @@
       ],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/tests.txt",
-          "runs/build/verification.json",
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": [
           {
             "role": "source",
             "location": "organizer_lib/library.py",
-            "sha256": "51effe6bbf41fb8c7d81f46666bcf9c0eeb8a89eeaa7fa40d6e6d7f2434dce61"
+            "sha256": "089cad8bfc0da3eeb0ca1431661d54c3c0fea7845b3e540476f9178be2b2cac1"
           }
         ]
       },
@@ -919,7 +913,7 @@
       "purpose": "Independent-oracle behavior and regression checks",
       "kind": "script",
       "location": "tests/test_organizer.py",
-      "version": "9e16e1cdc7983bfcadbf85cd5f0f4e96c0abfbf522fd6c2edca09dc42c69ebcf",
+      "version": "df327ff24df58e45123b85ffc50eac4dab7cf405b8303f93268c4f3bc8d54aa3",
       "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
       "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
       "dependencies": [
@@ -928,17 +922,15 @@
       ],
       "status": "validated",
       "validation": {
-        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "runs/build/tests.txt",
-          "runs/build/verification.json",
-          "runs/build/review-final.md"
+          "runs/releases/1.0.2.json"
         ],
         "bindings": [
           {
             "role": "source",
             "location": "tests/test_organizer.py",
-            "sha256": "9e16e1cdc7983bfcadbf85cd5f0f4e96c0abfbf522fd6c2edca09dc42c69ebcf"
+            "sha256": "df327ff24df58e45123b85ffc50eac4dab7cf405b8303f93268c4f3bc8d54aa3"
           }
         ]
       },
@@ -962,7 +954,7 @@
       "purpose": "Authoritative inventory of durable project resources",
       "kind": "index",
       "location": "toolbox/index.json",
-      "version": "1.0.1-public",
+      "version": "1.0.2",
       "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
       "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
       "dependencies": [],
@@ -987,15 +979,15 @@
       "purpose": "Public snapshot boundaries and historical evidence redaction",
       "kind": "reference",
       "location": "PUBLICATION.md",
-      "version": "1da1634ebc9028c02c5c436021bfe5939e09eb69b0706b792f3af174f1e7def1",
+      "version": "36a9690a3a9811720d93dc442d666d38a68ab8b2a1e51e8b3d3fdac7e78457bd",
       "input_contract": "Not applicable: passive publication note.",
       "output_contract": "Explains what is public and how historical evidence was redacted.",
       "dependencies": [],
       "status": "validated",
       "validation": {
-        "method": "Publication export inspected; no source data or private handoffs included.",
+        "method": "Version1.0.2 source/document readback and actual 11-test public-export regression; independent version1.0.1 review is historical.",
         "evidence": [
-          "PUBLICATION.md"
+          "runs/releases/1.0.2.json"
         ]
       },
       "used_by": [
@@ -1003,6 +995,31 @@
       ],
       "replaces": null,
       "reuse_decision": "No existing publication note; created for the explicitly authorized public release."
+    },
+    {
+      "id": "res-bbd473242b65b1a2",
+      "purpose": "Version1.0.2 compatibility repair and regression evidence: runs/releases/1.0.2.json",
+      "kind": "evidence",
+      "location": "runs/releases/1.0.2.json",
+      "version": "530b63e9894832b7ed9f79cc82d8381a5746716aca9991b7b14dcbecfcaf2050",
+      "input_contract": "Passive local artifact; source and command contracts are documented in docs/TOOLS.md.",
+      "output_contract": "Retained evidence or library lookup resource; does not execute instructions or grant source authority.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Actual full regression suite executed against exported implementation.",
+        "evidence": [
+          "runs/releases/1.0.2.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-05",
+        "check-03",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing toolbox; reused compiler and run artifacts. This new version/output is needed to preserve the authorized skills run and observed compatibility repair."
     }
   ]
 }

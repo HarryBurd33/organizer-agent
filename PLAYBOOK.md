@@ -1,4 +1,4 @@
-# Organizer operating playbook — 1.0.0
+# Organizer operating playbook — 1.0.2
 
 ## Method and scope
 
@@ -25,7 +25,7 @@ From the project directory run:
 
 Inventory writes an on-disk report and prints a compact summary with a bounded file page. Use --limit and the returned next_offset with --offset to inspect further entries, then request bounded previews; do not dump a large report into context. Judge group membership from content, purpose, project and provenance. Save explicit `topics[].rules` (source ID and relative-path glob). Use distinct topics for engineering Mercury valves and astronomy Mercury facts even though names overlap. A file matching zero or multiple topics goes to a source-specific unresolved topic; it is never silently forced into a group. Keep versions and contradictory statements separate, and retain duplicate provenance.
 
-Markdown relative links become conservative required dependencies. Code imports and non-Markdown references require explicit `dependencies` entries; review those when grouping. Reference-style Markdown links and arbitrary language imports are not automatically resolved. Add required dependencies explicitly before relying on those procedures. Never execute source code or installed skills during organization. Original skill entry points, scripts and assets remain in place.
+Markdown relative links in prose become conservative required dependencies; inline and fenced code examples do not. Code imports and non-Markdown references require explicit `dependencies` entries; review those when grouping. Reference-style Markdown links and arbitrary language imports are not automatically resolved. Add required dependencies explicitly before relying on those procedures. Never execute source code or installed skills during organization. Original skill entry points, scripts and assets remain in place.
 
 ### step-03 — Compile and inspect coverage
 
@@ -104,3 +104,5 @@ Initial build verification and review records are in runs/build/. Reusable corre
 | check-07 | Frozen criterion passes | Independent code review and package audit | runs/build/review.json |
 
 - Final fragment review: a prerequisite heading includes its nested subsection subtree. Fetch the subtree through the next same/lower heading, not just its first paragraph. Regression includes SAFETY-NESTED-761; compiler version 1.0.1 invalidates old graphs so compile cannot silently return unchanged after this fix.
+
+- First real skill-library run: JavaScript module/CommonJS and VBA source extensions were readable text but unrecognized; version1.0.2 adds `.mjs`, `.cjs` and `.bas` without executing them. Markdown dependency detection now operates only on Markdown prose, excluding fenced/inline code across section boundaries. Otherwise code expressions such as `handlers[name](args)` create false missing dependencies. The regression verifies exact script text, a long fenced example and a genuine reference in the same document. If live sources change during a run, preserve the first inventory, record the observed change, and take a fresh baseline before recompiling; never rewrite the original evidence to claim nothing changed.

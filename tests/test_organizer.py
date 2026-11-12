@@ -231,6 +231,29 @@ class OrganizerTests(unittest.TestCase):
             with self.assertRaisesRegex(Fault,'time limit'): compile_library(c)
         self.assertEqual(before,(Path(c['library'])/'CURRENT.json').read_bytes())
 
+    def test_script_formats_and_code_examples_are_not_markdown_dependencies(self):
+        samples={
+            'module.mjs':'export const pick = handlers[name](...args);\n',
+            'module.cjs':'module.exports = handlers[name](args);\n',
+            'macro.bas':'Sub Example()\n  MsgBox "Reference only"\nEnd Sub\n',
+        }
+        for name,body in samples.items():(self.root/'code'/name).write_text(body)
+        doc='# Code examples\n`[not a link](inline-missing.md)`\n```python\n'+('handlers[name](args)\n'*40)+'[not a link](fenced-missing.md)\n```\nSee [actual rules](actual.md).\n'
+        (self.root/'edges/examples.md').write_text(doc)
+        (self.root/'edges/actual.md').write_text('# Actual rules\nOnly this is a required reference.\n')
+        self.c['limits']['section_chars']=300
+        self.build()
+        gid,folder,m,sums,db=open_generation(self.c);db.close()
+        for name,body in samples.items():
+            sections=[s for s in m['sections'] if s['path']=='code/'+name]
+            self.assertTrue(sections)
+            self.assertEqual(''.join(read_body(folder,sums,s) for s in sections),body)
+            self.assertTrue(all(not s['unresolved_dependencies'] and not s['links'] for s in sections))
+        examples=[s for s in m['sections'] if s['path']=='edges/examples.md']
+        actual={s['id'] for s in m['sections'] if s['path']=='edges/actual.md'}
+        self.assertTrue(all(not s['unresolved_dependencies'] for s in examples))
+        self.assertTrue(any(actual.intersection(s['dependencies']) for s in examples))
+
 
 if __name__=='__main__':
     unittest.main()

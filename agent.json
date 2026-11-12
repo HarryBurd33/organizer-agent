@@ -54,7 +54,7 @@
     "observed": [
       "artifact-read-write: local fixture sources and library generation verified in runs/build/tests.txt",
       "resource-search: SQLite FTS5 search verified in runs/build/demo-evidence.json",
-      "outcome-validation: ten tests passed, recorded in runs/build/verification.json",
+      "outcome-validation: eleven tests passed on version1.0.2, recorded in runs/releases/1.0.2.json",
       "PDF-text-extraction: pypdf 7.0.0 actual fixture extraction passed"
     ],
     "missing": []

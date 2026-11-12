@@ -7,3 +7,5 @@ Absolute development paths in the historical build artifacts have been replaced 
 Run the tests and scripts/demo.py to produce current evidence on your machine. Agent Forge structural audits require that optional skill installed locally; its host-specific historical command path in audit.json is illustrative. The core organizer CLI does not require Agent Forge installation or an external API.
 
 This is a public source snapshot. Local skill compilation is a separate authorized operation and its content is not published here.
+
+Version1.0.2 adds JavaScript module/CommonJS and VBA text extraction and excludes code examples from automatic Markdown dependencies. Its 11-test regression record is runs/releases/1.0.2.json. The independent review in runs/build/ remains historical version1.0.1 evidence.

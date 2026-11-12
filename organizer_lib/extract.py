@@ -11,7 +11,8 @@ from xml.etree import ElementTree as ET
 from .common import Fault
 
 TEXT = {'.md', '.markdown', '.txt', '.rst', '.csv', '.tsv', '.json', '.jsonl', '.yaml', '.yml', '.toml', '.ini', '.cfg', '.log', '.xml', '.html', '.css', '.js', '.jsx', '.ts', '.tsx', '.py', '.rb', '.go', '.rs', '.java', '.c', '.h', '.cpp', '.sh', '.sql', '.lua', '.luau', '.svg', '.ipynb'}
-CODE = {'.py', '.js', '.jsx', '.ts', '.tsx', '.rb', '.go', '.rs', '.java', '.c', '.h', '.cpp', '.sh', '.sql', '.lua', '.luau'}
+TEXT.update({'.mjs', '.cjs', '.bas'})
+CODE = {'.py', '.js', '.jsx', '.mjs', '.cjs', '.bas', '.ts', '.tsx', '.rb', '.go', '.rs', '.java', '.c', '.h', '.cpp', '.sh', '.sql', '.lua', '.luau'}
 SECRET = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[A-Z0-9]{16}\b|\b(?:ghp_|sk-proj-)[A-Za-z0-9_-]{20,}')
 
 

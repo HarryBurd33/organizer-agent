@@ -1,0 +1,31 @@
+{
+  "version": "1.0.2",
+  "status": "passed",
+  "observed_at": "2026-11-12T18:37:48.788634+00:00",
+  "changes": [
+    "Preserve .mjs, .cjs and .bas script text without executing sources.",
+    "Restrict automatic Markdown relative-link dependencies to prose, ignoring inline and fenced code across section boundaries."
+  ],
+  "validation": {
+    "command": "python -m unittest discover -v",
+    "working_tree": "public export checkout",
+    "exit_code": 0,
+    "tests_passed": 11,
+    "output": "test_corruption_bad_input_and_preview (tests.test_organizer.OrganizerTests.test_corruption_bad_input_and_preview) ... ok\ntest_dependency_cycle_missing_and_paginated_reconstruction (tests.test_organizer.OrganizerTests.test_dependency_cycle_missing_and_paginated_reconstruction) ... ok\ntest_fragment_dependencies_and_duplicate_heading_stability (tests.test_organizer.OrganizerTests.test_fragment_dependencies_and_duplicate_heading_stability) ... ok\ntest_interrupt_publication_and_lock (tests.test_organizer.OrganizerTests.test_interrupt_publication_and_lock) ... ok\ntest_limits_and_boundary_exclusions (tests.test_organizer.OrganizerTests.test_limits_and_boundary_exclusions) ... ok\ntest_malformed_config_and_inventory_pagination (tests.test_organizer.OrganizerTests.test_malformed_config_and_inventory_pagination) ... ok\ntest_old_library_exclusion_and_publication_deadline (tests.test_organizer.OrganizerTests.test_old_library_exclusion_and_publication_deadline) ... ok\ntest_script_formats_and_code_examples_are_not_markdown_dependencies (tests.test_organizer.OrganizerTests.test_script_formats_and_code_examples_are_not_markdown_dependencies) ... ok\ntest_selective_cli_retrieval_and_complete_payload_budget (tests.test_organizer.OrganizerTests.test_selective_cli_retrieval_and_complete_payload_budget) ... ok\ntest_source_fidelity_binary_grouping_and_provenance (tests.test_organizer.OrganizerTests.test_source_fidelity_binary_grouping_and_provenance) ... ok\ntest_updates_rename_removal_and_stale_detection (tests.test_organizer.OrganizerTests.test_updates_rename_removal_and_stale_detection) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.100s\n\nOK\n",
+    "source_sha256": {
+      "organizer.py": "b72cdcb041f9839b0f979c16bfe0e164795f5b529848af40fa77462017ae08d1",
+      "organizer_lib/__init__.py": "fb6427d9ab91cb5b7433688a8289341ffe55c4e96fbf19fda8763104cb39e91c",
+      "organizer_lib/cli.py": "f1ee540a1dbc8241d10fa638ffe760d2b50bf5c90a35790ba1b35c52fefab51d",
+      "organizer_lib/common.py": "0c4345d90de711f1c554de7df8f208bbb901a2361b4851452778fc4d16f408bd",
+      "organizer_lib/extract.py": "9620b5ed82c64a7e4943853301992b38a845a5042e57eb47989b1392fc1d6114",
+      "organizer_lib/library.py": "089cad8bfc0da3eeb0ca1431661d54c3c0fea7845b3e540476f9178be2b2cac1",
+      "organizer_lib/retrieve.py": "55e058a392e36e5c7e2ccbcdb9a3d290bc62df8999a627870b97bdf584b838a2",
+      "scripts/demo.py": "ef595dd83a18611617255cf075c0327d6a6c0785f99982d7b695e31251faa25d",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/fixtures.py": "9b93abf9ae3fa70c2878bd814ae880256e0c3a91ab39d257871f9995efbec8b7",
+      "tests/test_organizer.py": "df327ff24df58e45123b85ffc50eac4dab7cf405b8303f93268c4f3bc8d54aa3"
+    }
+  },
+  "review_scope": "Parent reviewed the bounded extension/link-parsing changes and regression. The independent review in runs/build/ applies to version1.0.1 and remains historical.",
+  "corpus_privacy": "Original user sources, local library, local run config and private checkpoint are excluded from this public release."
+}

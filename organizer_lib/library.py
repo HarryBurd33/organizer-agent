@@ -93,8 +93,29 @@ def chunks(text, cap):
         pos = end
 
 
+def markdown_links(text):
+    """Find real inline Markdown links, preserving offsets across fenced/inline code."""
+    offset, fence, links = 0, None, []
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if marker:
+            token = marker[1]
+            if fence is None:
+                fence = (token[0], len(token))
+            elif token[0] == fence[0] and len(token) >= fence[1]:
+                fence = None
+        elif fence is None:
+            # Keep character positions so a long code fence spanning sections
+            # cannot be reinterpreted as prose when a later chunk is processed.
+            prose = re.sub(r'(`+)(.*?)\1', lambda m: ' ' * len(m[0]), line)
+            links.extend((offset + m.start(), m[1]) for m in LINK.finditer(prose))
+        offset += len(line)
+    return links
+
+
 def sectionize(text, path, source_id, cap):
     markdown = Path(path).suffix.lower() in ('.md', '.markdown')
+    links = markdown_links(text) if markdown else []
     boundaries = [(0, Path(path).name, 0)]
     offset, fence = 0, None
     for line in text.splitlines(keepends=True):
@@ -133,6 +154,7 @@ def sectionize(text, path, source_id, cap):
         for n, (content, pos) in enumerate(block):
             results.append({'id': ids[n], 'title': title, 'anchor': anchor, 'heading_level': level, 'part': n+1, 'parts': len(block),
                             'body': content, 'line_start': text[:start+pos].count('\n') + 1,
+                            'links': [target for where, target in links if start+pos <= where < start+pos+len(content)],
                             'dependencies': list(dict.fromkeys(parents + [x for x in ids if x != ids[n]])),
                             'unresolved_dependencies': [], 'description': re.sub(r'\s+', ' ', content).strip()[:120]})
         stack.append((level, ids))
@@ -188,7 +210,7 @@ def resolve_dependencies(c, sections, file_sections):
             file_anchors[(s['source']+':'+s['path'], s['anchor'])] = subtree
     for s in sections:
         refs = list(c.get('dependencies', {}).get(s['source'] + ':' + s['path'], []))
-        for link in LINK.findall(s['body']):
+        for link in s['links']:
             link = unquote(link.strip('<>'))
             try:
                 parsed = urlsplit(link)
