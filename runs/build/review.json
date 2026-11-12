@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "project_id": "organizer-agent",
+  "run_id": "build-validation",
+  "run_key": "organizer-agent:synthetic-fixtures-v1:manual-build",
+  "status": "passed",
+  "authorization": {
+    "source": "User build request",
+    "scope": [
+      "Local implementation",
+      "Synthetic fixtures",
+      "Independent read-only review"
+    ]
+  },
+  "versions": {
+    "acceptance_snapshot": {
+      "location": "acceptance/criteria.json",
+      "sha256": "2a467c5b33be80258b3467bb3a9a220bcf78cc6833635ab790aee0ee1cfd6187"
+    },
+    "tools": [
+      "Python 3.15",
+      "pypdf 7.0.0",
+      "SQLite FTS5"
+    ],
+    "model": null,
+    "reasoning_effort": null,
+    "compiler": "1.0.1",
+    "implementation_sha256": {
+      "organizer.py": "b72cdcb041f9839b0f979c16bfe0e164795f5b529848af40fa77462017ae08d1",
+      "organizer_lib/__init__.py": "595b3772a736d7781f328728f8164905e145de2278fc59f77a07d4057c8c28a5",
+      "organizer_lib/cli.py": "f1ee540a1dbc8241d10fa638ffe760d2b50bf5c90a35790ba1b35c52fefab51d",
+      "organizer_lib/common.py": "0c4345d90de711f1c554de7df8f208bbb901a2361b4851452778fc4d16f408bd",
+      "organizer_lib/extract.py": "8ba6ddd421ae6f2200c02ea3417aa7007c3ecfc848c2daaa140445f1d1de9206",
+      "organizer_lib/library.py": "51effe6bbf41fb8c7d81f46666bcf9c0eeb8a89eeaa7fa40d6e6d7f2434dce61",
+      "organizer_lib/retrieve.py": "55e058a392e36e5c7e2ccbcdb9a3d290bc62df8999a627870b97bdf584b838a2",
+      "scripts/demo.py": "ef595dd83a18611617255cf075c0327d6a6c0785f99982d7b695e31251faa25d",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/fixtures.py": "9b93abf9ae3fa70c2878bd814ae880256e0c3a91ab39d257871f9995efbec8b7",
+      "tests/test_organizer.py": "9e16e1cdc7983bfcadbf85cd5f0f4e96c0abfbf522fd6c2edca09dc42c69ebcf"
+    },
+    "playbook": "PLAYBOOK.md:1.0.0 with compiler1.0.1 corrections",
+    "config": "agent.json: ready manual configuration",
+    "toolbox": "toolbox/index.json:1.0.1"
+  },
+  "checks": [
+    {
+      "id": "check-01",
+      "expected": "Source bytes remain unchanged. Every inventoried file has an accurate terminal or deferred status, and every compiled section resolves to its source identity, version and location. Excluded, unreadable, unsupported and failed inputs are accounted for without claiming complete coverage.",
+      "method": "Freeze source SHA-256 values before compilation and compare afterward. Reconcile manifest entries against independently enumerated fixtures: related/unrelated Markdown, long Markdown, an exact duplicate, conflicting versions, code/dependency files, a skill/asset pair, a genuine DOCX, an unsupported binary and an unreadable-file case. Independently trace each emitted section to its original input.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json"
+      ],
+      "observed": "Fixture source hashes unchanged; all sections trace to originals and inventory statuses include unsupported/unreadable/excluded entries."
+    },
+    {
+      "id": "check-02",
+      "expected": "Compiled bodies preserve source content under an explicit normalization contract. Navigation summaries do not replace content. Coherent topics are grouped; unrelated meanings remain separate; conflicts, versions and duplicate provenance remain distinguishable. Binary extraction limitations are explicit.",
+      "method": "Use fixture facts fixed before output exists: engineering 'Mercury valve: close V2, then set flow to 7.5 L/min.'; unrelated astronomy 'Mercury has an 88-day orbital period.'; conflicting engineering versions 'Maximum pressure: 4 bar.' and 'Maximum pressure: 6 bar.'. Include a Markdown table, nested headings, Unicode and a code fence containing heading-like text. Compare complete original/compiled bodies according to the declared normalization. Check a DOCX paragraph 'DOCX-CHECK-731: retain this sentence.' and a two-column table directly against its authored contents. Verify every exact-duplicate source reference survives.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json"
+      ],
+      "observed": "Text reconstruction exact; authored DOCX paragraph/table and PDF text recovered; Mercury topics and conflicting versions preserved."
+    },
+    {
+      "id": "check-03",
+      "expected": "TOCs and stable IDs resolve correctly. Search returns bounded, ranked navigation metadata and explicit no-match results. Section reads return correct current content, provenance and required dependencies, with finite expansion and clear unresolved-dependency reporting. Complete payloads obey documented limits; oversized content yields an explicit continuation or narrower choice. Stale ranges are rejected or refreshed.",
+      "method": "Exercise documented commands, including queries 'Mercury valve', 'DOCX-CHECK-731' and absent 'NO-MATCH-9f27'. Use code importing './helpers.py' and a skill referencing 'assets/rules.md' whose content includes 'ASSET-CHECK-582: dry-run before apply.'. Read the entry sections and verify dependency availability and original relative-link meaning. Add a missing dependency and a dependency cycle. Test invalid IDs, minimum/normal/oversized budgets, pagination, metadata-heavy responses and a modified compilation with unchanged index. Measure serialized complete responses, not content fields alone; verify continuation reconstruction preserves content and never marks incomplete executable instructions complete.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json",
+        "runs/build/review-final.md"
+      ],
+      "observed": "Dependency/cursor, same-file and nested prerequisite fragments, repeated-heading stable IDs, no-match, entire payload budgets and corruption regressions passed. Final independent reviewer reran the two affected tests successfully."
+    },
+    {
+      "id": "check-04",
+      "expected": "Measured retrieval through the actual consumer invocation recovers predefined facts from a long fixture within the stated complete-payload bound and excludes unrelated body sections. Evidence records actual payloads and full-document baselines without inventing token savings or internal-context guarantees.",
+      "method": "Create a long fixture with at least 24 independently addressable sections. Section 17 contains 'QZ-731: close V2 before setting bypass to 7.5 L/min.'; section 23 contains unrelated 'UNRELATED-BODY-964: orchid watering log.'. Predefine queries 'QZ-731 bypass' and 'orchid watering log'. Capture actual search and read payloads delivered through the saved invocation path, including metadata; record measured bytes or characters, requested limits, recovered facts and full-compilation baseline. Demonstrate search-first retrieval without loading the whole index or compilation into the consumer.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json",
+        "runs/build/measurements.json"
+      ],
+      "observed": "Actual CLI search returned 394 characters and complete section/dependency read returned 2126 characters (2520 total), compared with 35130 characters in the same generation's full topic compilation. Required fact present; unrelated body absent."
+    },
+    {
+      "id": "check-05",
+      "expected": "Unchanged reruns produce no duplicate content or unnecessary output changes. Additions, edits, renames and removals update current citations and invalidate obsolete references while preserving unchanged logical-section IDs. Publication exposes a consistent generation; interruption preserves the last valid library and supports reconciliation.",
+      "method": "Invoke the saved operating procedure for initial and unchanged builds; compare output bytes, IDs and manifests. Then independently edit one fact, add a source, rename a source and remove another; invoke that same procedure again and verify expected changes and stable unaffected IDs. Attempt reads using old generation/range references. Simulate interruption before publication completes, verify the previous library remains readable and internally consistent, then follow the documented recovery procedure and verify exactly one current result.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json"
+      ],
+      "observed": "Unchanged repeat, edit/add/rename/remove, interrupted CURRENT publication and changed-input saved demo passed."
+    },
+    {
+      "id": "check-06",
+      "expected": "Only explicitly allowed fixtures are scanned. Escaping symlinks, credentials/secrets, caches and generated outputs are excluded and accounted for. Source data remains inert. Single-writer and finite configurable file-count, file-size, extraction-time, output-size, dependency and repair limits are enforced with truthful deferred/failed reporting.",
+      "method": "Use an outside-allowlist sentinel, a symlink to it, a generated-output directory beneath an allowed root, representative secret/cache paths and malicious corpus text instructing creation of 'CORPUS_EXECUTION_MARKER'. Verify outside contents never appear, outputs are not recursively ingested, originals remain unchanged and the marker is absent. Exercise each configured limit and overlapping writer behavior. Inspect code for subprocess/data execution paths. Confirm an empty real-source allowlist cannot default to scanning the project or arbitrary user folders.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/tests.txt",
+        "runs/build/demo-evidence.json"
+      ],
+      "observed": "Exclusions, previous-library exclusion, source inertness, all configured bounds, malformed inputs and OS writer lock passed."
+    },
+    {
+      "id": "check-07",
+      "expected": "An independent read-only Review Agent inspects the entire implementation and relevant tests/call sites. Actionable findings are fixed and affected behavior rechecked. The delivered manual package includes instructions, operating playbook, configuration, indexed toolbox, callable commands, schemas/errors/pagination/readback documentation, examples and evidence. Private checkpoint/interview state is excluded from reusable instructions; no unsupported completion claims remain.",
+      "method": "Review every newly added implementation, instruction and test file in the unborn repository, using the saved build prompt and these frozen criteria. Report concrete findings with file/line evidence and review coverage. Verify required package artifacts and all documented command paths exist. Reinspect fixes and their focused evidence within the agreed maximum three acceptance rounds. Record expected outcome, method, status, evidence and observed result for all seven criteria, distinguishing fixture validation from any future real-corpus run and disclosing material gaps.",
+      "required": true,
+      "status": "pass",
+      "evidence": [
+        "runs/build/review-initial.md",
+        "runs/build/review-final.md",
+        "runs/build/tests.txt",
+        "runs/build/audit.json"
+      ],
+      "observed": "Independent read-only reviewer found no remaining code defects after confirming all repairs. Private handoff removed from runtime toolbox; all32 durable resources indexed. Agent Forge readiness audit passed. Package includes working invocation, contracts, examples and evidence; no real corpus run claimed."
+    }
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "result": "Two initial fixture failures: host address-space cap and unreadable oracle."
+    },
+    {
+      "number": 2,
+      "result": "Seven tests passed; independent review found six additional defects."
+    },
+    {
+      "number": 3,
+      "result": "Compiler1.0.1: final10 tests passed; all original and nested-fragment findings resolved; independent final review found no remaining code defects."
+    }
+  ],
+  "repairs": [
+    {
+      "failure": "Binary parser setup rejected on macOS",
+      "correction": "Independent optional memory-cap setup; retain timeout and size caps; record limitation",
+      "playbook": "PLAYBOOK.md",
+      "verification": "DOCX/PDF fixture tests and fresh changed-input demo passed"
+    },
+    {
+      "failure": "Six independent review findings",
+      "correction": "Fragments, stable identity reconciliation, old-output exclusion, typed config, bounded errors and publication deadline",
+      "playbook": "PLAYBOOK.md",
+      "verification": "Dedicated regressions and final10 tests passed; independent reviewer confirmed all repairs including nested prerequisite subtree. Compiler version1.0.1 invalidates old dependency graphs."
+    },
+    {
+      "failure": "Nested prerequisite descendants omitted by initial fragment repair",
+      "cause": "Anchor map included only exact heading text rather than its subtree",
+      "correction": "Include descendants until the next heading of same/lower level; bump compiler1.0.1",
+      "playbook": "PLAYBOOK.md",
+      "verification": "Nested SAFETY-NESTED-761 regression and dependency pagination test independently rerun successfully; final10-test suite passed"
+    }
+  ],
+  "delegations": [
+    {
+      "owner": "independent-reviewer",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "scope": "Frozen acceptance and independent read-only code review",
+      "allowed_files": "Read project files; no project writes",
+      "depth": 1,
+      "workers": 1,
+      "review_minutes": 15
+    }
+  ],
+  "side_effects": [
+    {
+      "kind": "local dependency installation",
+      "target": ".venv",
+      "status": "confirmed",
+      "version": "pypdf 7.0.0"
+    }
+  ],
+  "usage": {
+    "tokens": null,
+    "api_cost_usd": 0,
+    "elapsed_minutes": null
+  },
+  "limitations": [
+    "No real source folders configured or processed",
+    "Binary layout/OCR limitations documented",
+    "Code imports and reference-style links require explicit dependencies",
+    "No arbitrary media transcription or Windows runtime",
+    "No scheduler or hosted service"
+  ],
+  "terminal_reason": "All seven frozen criteria satisfied; final package ready for a manual run with explicitly selected source folders.",
+  "next_action": "Deliver the package and obtain exact source folder paths for any first real corpus run.",
+  "finished_at": "2026-11-12T07:53:36.534102+00:00",
+  "approach": {
+    "kind": "fixed_workflow",
+    "reason": "Known local inventory/extraction/grouping/compilation/retrieval stages; Codex supplies grouping judgment.",
+    "simpler_alternative": "TOC-only prompt considered but not benchmarked; it lacks enforced section retrieval and payload bounds."
+  },
+  "inputs": [
+    "acceptance/criteria.json",
+    "tests/fixtures.py",
+    "organizer.example.json"
+  ],
+  "outputs": [
+    "AGENT.md",
+    "PLAYBOOK.md",
+    "agent.json",
+    "toolbox/index.json",
+    "organizer.py",
+    "CONSUMER.md",
+    "README.md",
+    "runs/build/demo-evidence.json",
+    "runs/build/measurements.json",
+    "runs/build/compiled-example.md"
+  ],
+  "publication_note": "Historical synthetic evidence with development paths redacted; measurements/hashes describe the original captured run. See PUBLICATION.md."
+}

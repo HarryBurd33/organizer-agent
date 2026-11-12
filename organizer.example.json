@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sources": [],
+  "library": "library",
+  "topics": [],
+  "dependencies": {},
+  "exclude": [],
+  "limits": {
+    "max_files": 2000,
+    "max_file_bytes": 8000000,
+    "max_extracted_chars": 2000000,
+    "max_library_bytes": 64000000,
+    "section_chars": 6000,
+    "extract_seconds": 10,
+    "max_dependencies": 32,
+    "max_run_seconds": 600,
+    "max_response_chars": 12000
+  }
+}

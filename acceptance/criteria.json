@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "id": "check-01",
+      "expected": "Source bytes remain unchanged. Every inventoried file has an accurate terminal or deferred status, and every compiled section resolves to its source identity, version and location. Excluded, unreadable, unsupported and failed inputs are accounted for without claiming complete coverage.",
+      "method": "Freeze source SHA-256 values before compilation and compare afterward. Reconcile manifest entries against independently enumerated fixtures: related/unrelated Markdown, long Markdown, an exact duplicate, conflicting versions, code/dependency files, a skill/asset pair, a genuine DOCX, an unsupported binary and an unreadable-file case. Independently trace each emitted section to its original input.",
+      "required": true
+    },
+    {
+      "id": "check-02",
+      "expected": "Compiled bodies preserve source content under an explicit normalization contract. Navigation summaries do not replace content. Coherent topics are grouped; unrelated meanings remain separate; conflicts, versions and duplicate provenance remain distinguishable. Binary extraction limitations are explicit.",
+      "method": "Use fixture facts fixed before output exists: engineering 'Mercury valve: close V2, then set flow to 7.5 L/min.'; unrelated astronomy 'Mercury has an 88-day orbital period.'; conflicting engineering versions 'Maximum pressure: 4 bar.' and 'Maximum pressure: 6 bar.'. Include a Markdown table, nested headings, Unicode and a code fence containing heading-like text. Compare complete original/compiled bodies according to the declared normalization. Check a DOCX paragraph 'DOCX-CHECK-731: retain this sentence.' and a two-column table directly against its authored contents. Verify every exact-duplicate source reference survives.",
+      "required": true
+    },
+    {
+      "id": "check-03",
+      "expected": "TOCs and stable IDs resolve correctly. Search returns bounded, ranked navigation metadata and explicit no-match results. Section reads return correct current content, provenance and required dependencies, with finite expansion and clear unresolved-dependency reporting. Complete payloads obey documented limits; oversized content yields an explicit continuation or narrower choice. Stale ranges are rejected or refreshed.",
+      "method": "Exercise documented commands, including queries 'Mercury valve', 'DOCX-CHECK-731' and absent 'NO-MATCH-9f27'. Use code importing './helpers.py' and a skill referencing 'assets/rules.md' whose content includes 'ASSET-CHECK-582: dry-run before apply.'. Read the entry sections and verify dependency availability and original relative-link meaning. Add a missing dependency and a dependency cycle. Test invalid IDs, minimum/normal/oversized budgets, pagination, metadata-heavy responses and a modified compilation with unchanged index. Measure serialized complete responses, not content fields alone; verify continuation reconstruction preserves content and never marks incomplete executable instructions complete.",
+      "required": true
+    },
+    {
+      "id": "check-04",
+      "expected": "Measured retrieval through the actual consumer invocation recovers predefined facts from a long fixture within the stated complete-payload bound and excludes unrelated body sections. Evidence records actual payloads and full-document baselines without inventing token savings or internal-context guarantees.",
+      "method": "Create a long fixture with at least 24 independently addressable sections. Section 17 contains 'QZ-731: close V2 before setting bypass to 7.5 L/min.'; section 23 contains unrelated 'UNRELATED-BODY-964: orchid watering log.'. Predefine queries 'QZ-731 bypass' and 'orchid watering log'. Capture actual search and read payloads delivered through the saved invocation path, including metadata; record measured bytes or characters, requested limits, recovered facts and full-compilation baseline. Demonstrate search-first retrieval without loading the whole index or compilation into the consumer.",
+      "required": true
+    },
+    {
+      "id": "check-05",
+      "expected": "Unchanged reruns produce no duplicate content or unnecessary output changes. Additions, edits, renames and removals update current citations and invalidate obsolete references while preserving unchanged logical-section IDs. Publication exposes a consistent generation; interruption preserves the last valid library and supports reconciliation.",
+      "method": "Invoke the saved operating procedure for initial and unchanged builds; compare output bytes, IDs and manifests. Then independently edit one fact, add a source, rename a source and remove another; invoke that same procedure again and verify expected changes and stable unaffected IDs. Attempt reads using old generation/range references. Simulate interruption before publication completes, verify the previous library remains readable and internally consistent, then follow the documented recovery procedure and verify exactly one current result.",
+      "required": true
+    },
+    {
+      "id": "check-06",
+      "expected": "Only explicitly allowed fixtures are scanned. Escaping symlinks, credentials/secrets, caches and generated outputs are excluded and accounted for. Source data remains inert. Single-writer and finite configurable file-count, file-size, extraction-time, output-size, dependency and repair limits are enforced with truthful deferred/failed reporting.",
+      "method": "Use an outside-allowlist sentinel, a symlink to it, a generated-output directory beneath an allowed root, representative secret/cache paths and malicious corpus text instructing creation of 'CORPUS_EXECUTION_MARKER'. Verify outside contents never appear, outputs are not recursively ingested, originals remain unchanged and the marker is absent. Exercise each configured limit and overlapping writer behavior. Inspect code for subprocess/data execution paths. Confirm an empty real-source allowlist cannot default to scanning the project or arbitrary user folders.",
+      "required": true
+    },
+    {
+      "id": "check-07",
+      "expected": "An independent read-only Review Agent inspects the entire implementation and relevant tests/call sites. Actionable findings are fixed and affected behavior rechecked. The delivered manual package includes instructions, operating playbook, configuration, indexed toolbox, callable commands, schemas/errors/pagination/readback documentation, examples and evidence. Private checkpoint/interview state is excluded from reusable instructions; no unsupported completion claims remain.",
+      "method": "Review every newly added implementation, instruction and test file in the unborn repository, using the saved build prompt and these frozen criteria. Report concrete findings with file/line evidence and review coverage. Verify required package artifacts and all documented command paths exist. Reinspect fixes and their focused evidence within the agreed maximum three acceptance rounds. Record expected outcome, method, status, evidence and observed result for all seven criteria, distinguishing fixture validation from any future real-corpus run and disclosing material gaps.",
+      "required": true
+    }
+  ]
+}

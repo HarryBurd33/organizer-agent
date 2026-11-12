@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 1.9380556250107475,
+  "tests": 10,
+  "compiler_version": "1.0.1",
+  "acceptance_sha256": "2a467c5b33be80258b3467bb3a9a220bcf78cc6833635ab790aee0ee1cfd6187",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-v"
+  ],
+  "publication_note": "Historical synthetic evidence with development paths redacted; measurements/hashes describe the original captured run. See PUBLICATION.md."
+}

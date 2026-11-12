@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "project_id": "organizer-agent",
+  "status": "ready",
+  "instructions": "AGENT.md",
+  "playbook": "PLAYBOOK.md",
+  "toolbox": "toolbox/index.json",
+  "execution": {
+    "mode": "manual",
+    "trigger": "User invokes AGENT.md/PLAYBOOK.md with exact selected source roots",
+    "timezone": null,
+    "dependencies": [
+      "Python 3.10+ on macOS/Linux",
+      "pypdf 7.0.0 for PDFs",
+      "explicit source allowlist and separate output"
+    ],
+    "ordering": "serial",
+    "overlap_policy": "OS flock rejects a second writer for the same library",
+    "retry_policy": "reconcile-before-retry; at most 3 total attempts",
+    "stop_conditions": [
+      "authority missing",
+      "selected usage limit reached",
+      "attempt/time bounds reached",
+      "unchanged repeated failure",
+      "outcome uncertain",
+      "required check unavailable"
+    ],
+    "notification": "Report completion, partial coverage, failure or required user input in the invoking chat",
+    "registration": {
+      "provider": null,
+      "id": null,
+      "status": "unregistered",
+      "verified_at": null,
+      "evidence": []
+    }
+  },
+  "bounds": {
+    "max_attempts": 3,
+    "max_minutes": 30,
+    "max_depth": 0,
+    "max_concurrency": 0,
+    "max_workers": 0,
+    "max_cost_usd": 0
+  },
+  "capabilities": {
+    "required": [
+      "artifact-read-write",
+      "resource-search",
+      "outcome-validation"
+    ],
+    "optional": [
+      "PDF-text-extraction"
+    ],
+    "observed": [
+      "artifact-read-write: local fixture sources and library generation verified in runs/build/tests.txt",
+      "resource-search: SQLite FTS5 search verified in runs/build/demo-evidence.json",
+      "outcome-validation: ten tests passed, recorded in runs/build/verification.json",
+      "PDF-text-extraction: pypdf 7.0.0 actual fixture extraction passed"
+    ],
+    "missing": []
+  },
+  "authority": {
+    "source": "User requested building from the saved prompt; each corpus run must verify its current source allowlist and native permissions",
+    "allowed": [
+      "Read selected authorized local sources",
+      "Write separate generated library and run evidence",
+      "Read-only search and section retrieval"
+    ],
+    "escalate": [
+      "New source roots",
+      "Source mutation or deletion",
+      "External processing",
+      "Scheduling",
+      "Paid execution",
+      "Unresolved side effects"
+    ],
+    "external_actions": []
+  },
+  "retention": {
+    "temporary_dirs": [
+      "scratch",
+      ".venv"
+    ],
+    "temporary_days": 7,
+    "durable": "Retain project, acceptance/review evidence and user library generations until explicit cleanup authority; sources never deleted. No automatic expiry process."
+  }
+}

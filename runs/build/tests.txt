@@ -1,0 +1,15 @@
+test_corruption_bad_input_and_preview (tests.test_organizer.OrganizerTests.test_corruption_bad_input_and_preview) ... ok
+test_dependency_cycle_missing_and_paginated_reconstruction (tests.test_organizer.OrganizerTests.test_dependency_cycle_missing_and_paginated_reconstruction) ... ok
+test_fragment_dependencies_and_duplicate_heading_stability (tests.test_organizer.OrganizerTests.test_fragment_dependencies_and_duplicate_heading_stability) ... ok
+test_interrupt_publication_and_lock (tests.test_organizer.OrganizerTests.test_interrupt_publication_and_lock) ... ok
+test_limits_and_boundary_exclusions (tests.test_organizer.OrganizerTests.test_limits_and_boundary_exclusions) ... ok
+test_malformed_config_and_inventory_pagination (tests.test_organizer.OrganizerTests.test_malformed_config_and_inventory_pagination) ... ok
+test_old_library_exclusion_and_publication_deadline (tests.test_organizer.OrganizerTests.test_old_library_exclusion_and_publication_deadline) ... ok
+test_selective_cli_retrieval_and_complete_payload_budget (tests.test_organizer.OrganizerTests.test_selective_cli_retrieval_and_complete_payload_budget) ... ok
+test_source_fidelity_binary_grouping_and_provenance (tests.test_organizer.OrganizerTests.test_source_fidelity_binary_grouping_and_provenance) ... ok
+test_updates_rename_removal_and_stale_detection (tests.test_organizer.OrganizerTests.test_updates_rename_removal_and_stale_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.828s
+
+OK

@@ -1,0 +1,377 @@
+{
+  "kind": "actual CLI fixture run, not real user files",
+  "events": [
+    {
+      "command": [
+        "inventory"
+      ],
+      "exit_code": 0,
+      "response": {
+        "counts": {
+          "candidate": 17,
+          "excluded": 4,
+          "unreadable": 1
+        },
+        "entries": [
+          {
+            "path": ".env",
+            "reason": "policy_or_generated_output",
+            "source": "fixture",
+            "status": "excluded"
+          },
+          {
+            "bytes": 54,
+            "path": "astronomy/mercury.md",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 45,
+            "path": "code/helpers.py",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 40,
+            "path": "code/main.py",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 26,
+            "path": "edges/a.md",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 26,
+            "path": "edges/b.md",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 47,
+            "path": "edges/detected-secret.txt",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "path": "edges/escape.txt",
+            "reason": "symlink_not_followed",
+            "source": "fixture",
+            "status": "excluded"
+          },
+          {
+            "bytes": 78,
+            "path": "edges/inert.md",
+            "source": "fixture",
+            "status": "candidate"
+          },
+          {
+            "bytes": 55,
+            "path": "edges/missing.md",
+            "source": "fixture",
+            "status": "candidate"
+          }
+        ],
+        "next_offset": 10,
+        "note": "Excluded directories are not enumerated; previews are source data.",
+        "report": "/path/to/organizer-agent/scratch/demo-1.0.1/sources/generated-library/inventory.json",
+        "status": "inventoried"
+      },
+      "payload_characters": 1124,
+      "payload_bytes": 1124
+    },
+    {
+      "command": [
+        "compile"
+      ],
+      "exit_code": 0,
+      "response": {
+        "counts": {
+          "compiled": 15,
+          "excluded": 5,
+          "unreadable": 1,
+          "unsupported": 1
+        },
+        "files": 22,
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "reused_extractions": 0,
+        "sections": 44,
+        "status": "compiled"
+      },
+      "payload_characters": 187,
+      "payload_bytes": 187
+    },
+    {
+      "command": [
+        "validate"
+      ],
+      "exit_code": 0,
+      "response": {
+        "files": 22,
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "sections": 44,
+        "status": "valid",
+        "unresolved_dependency_count": 1
+      },
+      "payload_characters": 124,
+      "payload_bytes": 124
+    },
+    {
+      "command": [
+        "search",
+        "QZ-731 bypass",
+        "--max-chars",
+        "1800"
+      ],
+      "exit_code": 0,
+      "response": {
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "matches": 1,
+        "next_offset": null,
+        "results": [
+          {
+            "description": "## Procedure 17 QZ-731: close V2 before setting bypass to 7.5 L/min. Supporting reference context for this procedure. Su",
+            "id": "sec-aec6384c8c284fbab05552a8",
+            "part": 1,
+            "parts": 1,
+            "path": "engineering/long.md",
+            "source": "fixture",
+            "title": "Procedure 17",
+            "topic": "engineering"
+          }
+        ],
+        "status": "ok"
+      },
+      "payload_characters": 394,
+      "payload_bytes": 394
+    },
+    {
+      "command": [
+        "read",
+        "sec-aec6384c8c284fbab05552a8",
+        "--generation",
+        "0c9d60f7860b43269b306d3ca569aa26",
+        "--max-chars",
+        "3000"
+      ],
+      "exit_code": 0,
+      "response": {
+        "bundle_end": true,
+        "complete": true,
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "next_cursor": null,
+        "requires_previous_pages": false,
+        "root_id": "sec-aec6384c8c284fbab05552a8",
+        "sections": [
+          {
+            "content": "## Procedure 17\nQZ-731: close V2 before setting bypass to 7.5 L/min.\nSupporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. \n\n",
+            "end_char": 855,
+            "extraction_notes": [
+              "UTF-8 text preserved exactly; no newline or whitespace normalization."
+            ],
+            "id": "sec-aec6384c8c284fbab05552a8",
+            "line_start": 68,
+            "original_uri": "file:///path/to/organizer-agent/scratch/demo-1.0.1/sources/engineering/long.md",
+            "path": "engineering/long.md",
+            "section_end": true,
+            "source": "fixture",
+            "source_hash": "d5454a64ff89255a5b136e360e28c15a563a026d1f77c529fa5e969bbdd26b8f",
+            "start_char": 0,
+            "title": "Procedure 17"
+          },
+          {
+            "content": "# Operations reference\nIndependent procedure sections.\n\n",
+            "end_char": 56,
+            "extraction_notes": [
+              "UTF-8 text preserved exactly; no newline or whitespace normalization."
+            ],
+            "id": "sec-498dcb6aae1c47e49239d948",
+            "line_start": 1,
+            "original_uri": "file:///path/to/organizer-agent/scratch/demo-1.0.1/sources/engineering/long.md",
+            "path": "engineering/long.md",
+            "section_end": true,
+            "source": "fixture",
+            "source_hash": "d5454a64ff89255a5b136e360e28c15a563a026d1f77c529fa5e969bbdd26b8f",
+            "start_char": 0,
+            "title": "Operations reference"
+          }
+        ],
+        "status": "ok",
+        "unresolved_dependencies": []
+      },
+      "payload_characters": 2126,
+      "payload_bytes": 2126
+    },
+    {
+      "command": [
+        "search",
+        "orchid watering log",
+        "--max-chars",
+        "1800"
+      ],
+      "exit_code": 0,
+      "response": {
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "matches": 1,
+        "next_offset": null,
+        "results": [
+          {
+            "description": "## Procedure 23 UNRELATED-BODY-964: orchid watering log. Supporting reference context for this procedure. Supporting ref",
+            "id": "sec-2fc90b8246b84b6683f0ce8d",
+            "part": 1,
+            "parts": 1,
+            "path": "engineering/long.md",
+            "source": "fixture",
+            "title": "Procedure 23",
+            "topic": "engineering"
+          }
+        ],
+        "status": "ok"
+      },
+      "payload_characters": 394,
+      "payload_bytes": 394
+    },
+    {
+      "command": [
+        "read",
+        "sec-2fc90b8246b84b6683f0ce8d",
+        "--generation",
+        "0c9d60f7860b43269b306d3ca569aa26",
+        "--max-chars",
+        "3000"
+      ],
+      "exit_code": 0,
+      "response": {
+        "bundle_end": true,
+        "complete": true,
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "next_cursor": null,
+        "requires_previous_pages": false,
+        "root_id": "sec-2fc90b8246b84b6683f0ce8d",
+        "sections": [
+          {
+            "content": "## Procedure 23\nUNRELATED-BODY-964: orchid watering log.\nSupporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. Supporting reference context for this procedure. \n\n",
+            "end_char": 843,
+            "extraction_notes": [
+              "UTF-8 text preserved exactly; no newline or whitespace normalization."
+            ],
+            "id": "sec-2fc90b8246b84b6683f0ce8d",
+            "line_start": 92,
+            "original_uri": "file:///path/to/organizer-agent/scratch/demo-1.0.1/sources/engineering/long.md",
+            "path": "engineering/long.md",
+            "section_end": true,
+            "source": "fixture",
+            "source_hash": "d5454a64ff89255a5b136e360e28c15a563a026d1f77c529fa5e969bbdd26b8f",
+            "start_char": 0,
+            "title": "Procedure 23"
+          },
+          {
+            "content": "# Operations reference\nIndependent procedure sections.\n\n",
+            "end_char": 56,
+            "extraction_notes": [
+              "UTF-8 text preserved exactly; no newline or whitespace normalization."
+            ],
+            "id": "sec-498dcb6aae1c47e49239d948",
+            "line_start": 1,
+            "original_uri": "file:///path/to/organizer-agent/scratch/demo-1.0.1/sources/engineering/long.md",
+            "path": "engineering/long.md",
+            "section_end": true,
+            "source": "fixture",
+            "source_hash": "d5454a64ff89255a5b136e360e28c15a563a026d1f77c529fa5e969bbdd26b8f",
+            "start_char": 0,
+            "title": "Operations reference"
+          }
+        ],
+        "status": "ok",
+        "unresolved_dependencies": []
+      },
+      "payload_characters": 2114,
+      "payload_bytes": 2114
+    },
+    {
+      "command": [
+        "compile"
+      ],
+      "exit_code": 0,
+      "response": {
+        "files": 22,
+        "generation": "0c9d60f7860b43269b306d3ca569aa26",
+        "reused_extractions": 15,
+        "sections": 44,
+        "status": "unchanged"
+      },
+      "payload_characters": 120,
+      "payload_bytes": 120
+    },
+    {
+      "command": [
+        "compile"
+      ],
+      "exit_code": 0,
+      "response": {
+        "counts": {
+          "compiled": 16,
+          "excluded": 5,
+          "unreadable": 1,
+          "unsupported": 1
+        },
+        "files": 23,
+        "generation": "6456d871561a44d1a612226544d2b7e2",
+        "reused_extractions": 15,
+        "sections": 45,
+        "status": "compiled"
+      },
+      "payload_characters": 188,
+      "payload_bytes": 188
+    },
+    {
+      "command": [
+        "validate"
+      ],
+      "exit_code": 0,
+      "response": {
+        "files": 23,
+        "generation": "6456d871561a44d1a612226544d2b7e2",
+        "sections": 45,
+        "status": "valid",
+        "unresolved_dependency_count": 1
+      },
+      "payload_characters": 124,
+      "payload_bytes": 124
+    },
+    {
+      "command": [
+        "search",
+        "FOLLOWUP-CHECK-415"
+      ],
+      "exit_code": 0,
+      "response": {
+        "generation": "6456d871561a44d1a612226544d2b7e2",
+        "matches": 1,
+        "next_offset": null,
+        "results": [
+          {
+            "description": "# New input FOLLOWUP-CHECK-415: confirm changed-input reuse.",
+            "id": "sec-188350a2d3774f2ea8679451",
+            "part": 1,
+            "parts": 1,
+            "path": "engineering/new.md",
+            "source": "fixture",
+            "title": "New input",
+            "topic": "engineering"
+          }
+        ],
+        "status": "ok"
+      },
+      "payload_characters": 330,
+      "payload_bytes": 330
+    }
+  ],
+  "engineering_compilation_bytes": 35600,
+  "engineering_compilation_characters": 35598,
+  "unchanged_status": "unchanged",
+  "changed_generation": true,
+  "publication_note": "Historical synthetic evidence with development paths redacted; measurements/hashes describe the original captured run. See PUBLICATION.md."
+}

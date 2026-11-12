@@ -1,0 +1,86 @@
+{
+  "compiler_version": "1.0.1",
+  "events": [
+    {
+      "command": [
+        "search",
+        "QZ-731 bypass",
+        "--max-chars",
+        "1800"
+      ],
+      "payload_characters": 394,
+      "payload_bytes": 394,
+      "generation": "0c9d60f7860b43269b306d3ca569aa26",
+      "complete": null,
+      "same_generation_compilation_bytes": 35132,
+      "same_generation_compilation_characters": 35130,
+      "baseline_sha256": "73270e889c2c6c0731707b1b2fe9a2cc023dcb80cf5433c330dfdea7da5e7157"
+    },
+    {
+      "command": [
+        "read",
+        "sec-aec6384c8c284fbab05552a8",
+        "--generation",
+        "0c9d60f7860b43269b306d3ca569aa26",
+        "--max-chars",
+        "3000"
+      ],
+      "payload_characters": 2126,
+      "payload_bytes": 2126,
+      "generation": "0c9d60f7860b43269b306d3ca569aa26",
+      "complete": true,
+      "same_generation_compilation_bytes": 35132,
+      "same_generation_compilation_characters": 35130,
+      "baseline_sha256": "73270e889c2c6c0731707b1b2fe9a2cc023dcb80cf5433c330dfdea7da5e7157"
+    },
+    {
+      "command": [
+        "search",
+        "orchid watering log",
+        "--max-chars",
+        "1800"
+      ],
+      "payload_characters": 394,
+      "payload_bytes": 394,
+      "generation": "0c9d60f7860b43269b306d3ca569aa26",
+      "complete": null,
+      "same_generation_compilation_bytes": 35132,
+      "same_generation_compilation_characters": 35130,
+      "baseline_sha256": "73270e889c2c6c0731707b1b2fe9a2cc023dcb80cf5433c330dfdea7da5e7157"
+    },
+    {
+      "command": [
+        "read",
+        "sec-2fc90b8246b84b6683f0ce8d",
+        "--generation",
+        "0c9d60f7860b43269b306d3ca569aa26",
+        "--max-chars",
+        "3000"
+      ],
+      "payload_characters": 2114,
+      "payload_bytes": 2114,
+      "generation": "0c9d60f7860b43269b306d3ca569aa26",
+      "complete": true,
+      "same_generation_compilation_bytes": 35132,
+      "same_generation_compilation_characters": 35130,
+      "baseline_sha256": "73270e889c2c6c0731707b1b2fe9a2cc023dcb80cf5433c330dfdea7da5e7157"
+    },
+    {
+      "command": [
+        "search",
+        "FOLLOWUP-CHECK-415"
+      ],
+      "payload_characters": 330,
+      "payload_bytes": 330,
+      "generation": "6456d871561a44d1a612226544d2b7e2",
+      "complete": null,
+      "same_generation_compilation_bytes": 35600,
+      "same_generation_compilation_characters": 35598,
+      "baseline_sha256": "2999e32f206c3e54ec1ac277d2dd67ece1f804aba7ea5a8ba350c6127284a4bc"
+    }
+  ],
+  "units": "Complete serialized JSON including metadata and newline; Unicode characters and UTF-8 bytes, not tokens",
+  "comparison": "Each payload is compared with the engineering compilation in its exact generation. Search-plus-read totals must include both operations.",
+  "source": "runs/build/demo-evidence.json",
+  "publication_note": "Historical synthetic evidence with development paths redacted; measurements/hashes describe the original captured run. See PUBLICATION.md."
+}

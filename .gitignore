@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.checkpoint/
+scratch/
+library/
+
+# Private run configuration and generated local data
+organizer.json
+*.local.json
+runs/local/

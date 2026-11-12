@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "project_id": "organizer-agent",
+  "resources": [
+    {
+      "id": "res-bc37d034bad56458",
+      "purpose": "Organizer project resource: .gitignore",
+      "kind": "reference",
+      "location": ".gitignore",
+      "version": "07ac1c0f2dbf07c697d975efc1c28cd9f45a41aa54cf95924363f3d2f4abcc13",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-c1e87407ce72f38b",
+      "purpose": "Manual runner and scope gates",
+      "kind": "instructions",
+      "location": "AGENT.md",
+      "version": "ae0104470e9906a5171be111374a4dac56788444c958e4f9cf127a26b4a59085",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [
+        "res-de8a8672eed3d2ac",
+        "res-2fe53a64478a3b4c",
+        "res-4b688c0b3438d69b"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-64a724fb5eeabcf0",
+      "purpose": "Minimal-context library consumption instructions",
+      "kind": "instructions",
+      "location": "CONSUMER.md",
+      "version": "f7a1d31e0819c3fe99b49d71c9f7cad8bb00a72accf2d0929d7991014d9b6055",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-3fde385e5b205db2",
+      "purpose": "User-approved build requirements",
+      "kind": "reference",
+      "location": "ORGANIZER-BUILD-PROMPT.md",
+      "version": "2629a5f9a3d161718b33b7982a63dc640c3f72e2c09de2bfca5fbada82b42be3",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-de8a8672eed3d2ac",
+      "purpose": "Operating procedure, recovery, checks and learned corrections",
+      "kind": "playbook",
+      "location": "PLAYBOOK.md",
+      "version": "e486dd1925d9a6ee0866a6953a4fd2b6c589e88657b9051f2c6aa836a50afb2e",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [
+        "res-64a724fb5eeabcf0",
+        "res-e134ca8852cd6396",
+        "res-d44dc1219cf85740"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-b335630551682c19",
+      "purpose": "Entry point and setup/invocation",
+      "kind": "reference",
+      "location": "README.md",
+      "version": "0bce7ee1b7a0d64f08592e893d9283f6fe80f72ec69d9fb2c48bd860de2e19f4",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [
+        "res-c1e87407ce72f38b",
+        "res-64a724fb5eeabcf0"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-d44dc1219cf85740",
+      "purpose": "Reviewer-owned frozen acceptance oracle",
+      "kind": "configuration",
+      "location": "acceptance/criteria.json",
+      "version": "2a467c5b33be80258b3467bb3a9a220bcf78cc6833635ab790aee0ee1cfd6187",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "acceptance/criteria.json",
+            "sha256": "2a467c5b33be80258b3467bb3a9a220bcf78cc6833635ab790aee0ee1cfd6187"
+          }
+        ]
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-2fe53a64478a3b4c",
+      "purpose": "Manual execution configuration and capability observations",
+      "kind": "configuration",
+      "location": "agent.json",
+      "version": "016d8e85af8e0072360147db529a219a2d1c1a0ee3688fedd933eb96ef54c26f",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-e134ca8852cd6396",
+      "purpose": "Typed command contracts, effects, errors and units",
+      "kind": "reference",
+      "location": "docs/TOOLS.md",
+      "version": "09852fb580d28d9eaf89ad04fdb497b4eee888cb6eb2e7b9951a86e9cc25242e",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-3fce68083805ccc1",
+      "purpose": "Empty allowlist configuration template; requires real roots",
+      "kind": "configuration",
+      "location": "organizer.example.json",
+      "version": "ad705e2379cbed0d10d85b9fe7bb6b93449ed17ad47e214d074394de24307330",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-9ef33dd1c593c4ec",
+      "purpose": "Command-line entry point for manual library operations",
+      "kind": "script",
+      "location": "organizer.py",
+      "version": "b72cdcb041f9839b0f979c16bfe0e164795f5b529848af40fa77462017ae08d1",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-3e61dcb9e311b76c"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer.py",
+            "sha256": "b72cdcb041f9839b0f979c16bfe0e164795f5b529848af40fa77462017ae08d1"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-d75b8588b36fe7fe",
+      "purpose": "Compiler release version for invalidating previous generations",
+      "kind": "script",
+      "location": "organizer_lib/__init__.py",
+      "version": "595b3772a736d7781f328728f8164905e145de2278fc59f77a07d4057c8c28a5",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/__init__.py",
+            "sha256": "595b3772a736d7781f328728f8164905e145de2278fc59f77a07d4057c8c28a5"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-3e61dcb9e311b76c",
+      "purpose": "Typed CLI dispatch and bounded JSON error responses",
+      "kind": "script",
+      "location": "organizer_lib/cli.py",
+      "version": "f1ee540a1dbc8241d10fa638ffe760d2b50bf5c90a35790ba1b35c52fefab51d",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-4cde36c55252948a",
+        "res-c8547e18b8ecdba6",
+        "res-a2e11d6885278dc4",
+        "res-b1cc7674fbf7e397"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/cli.py",
+            "sha256": "f1ee540a1dbc8241d10fa638ffe760d2b50bf5c90a35790ba1b35c52fefab51d"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-4cde36c55252948a",
+      "purpose": "Configuration validation, bounded IO and writer locking",
+      "kind": "script",
+      "location": "organizer_lib/common.py",
+      "version": "0c4345d90de711f1c554de7df8f208bbb901a2361b4851452778fc4d16f408bd",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/common.py",
+            "sha256": "0c4345d90de711f1c554de7df8f208bbb901a2361b4851452778fc4d16f408bd"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-c8547e18b8ecdba6",
+      "purpose": "Local UTF-8, DOCX and PDF extraction with limits",
+      "kind": "script",
+      "location": "organizer_lib/extract.py",
+      "version": "8ba6ddd421ae6f2200c02ea3417aa7007c3ecfc848c2daaa140445f1d1de9206",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-4cde36c55252948a",
+        "res-4d7c51b1efe9043e"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/extract.py",
+            "sha256": "8ba6ddd421ae6f2200c02ea3417aa7007c3ecfc848c2daaa140445f1d1de9206"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-a2e11d6885278dc4",
+      "purpose": "Allowlisted inventory, stable sections, topic compilation and atomic generations",
+      "kind": "script",
+      "location": "organizer_lib/library.py",
+      "version": "51effe6bbf41fb8c7d81f46666bcf9c0eeb8a89eeaa7fa40d6e6d7f2434dce61",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-4cde36c55252948a",
+        "res-c8547e18b8ecdba6",
+        "res-d75b8588b36fe7fe"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/library.py",
+            "sha256": "51effe6bbf41fb8c7d81f46666bcf9c0eeb8a89eeaa7fa40d6e6d7f2434dce61"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-b1cc7674fbf7e397",
+      "purpose": "Bounded FTS search, dependency/cursor retrieval and validation",
+      "kind": "script",
+      "location": "organizer_lib/retrieve.py",
+      "version": "55e058a392e36e5c7e2ccbcdb9a3d290bc62df8999a627870b97bdf584b838a2",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-4cde36c55252948a",
+        "res-a2e11d6885278dc4"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "organizer_lib/retrieve.py",
+            "sha256": "55e058a392e36e5c7e2ccbcdb9a3d290bc62df8999a627870b97bdf584b838a2"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-4d7c51b1efe9043e",
+      "purpose": "Pinned local PDF parser dependency",
+      "kind": "reference",
+      "location": "requirements.txt",
+      "version": "ab1bfc0ba42f848efbe5fdccd5698b78c73be948e218229da0124e6bdf024409",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-f4550a20c12e7eee",
+      "replaces": null,
+      "reuse_decision": "Searched existing toolbox and run records; new final review/audit artifact is required to preserve the observed completion evidence.",
+      "location": "runs/build/audit.json",
+      "purpose": "Actual final readiness and run-record audit results",
+      "version": "3e59a8c52b97a71b42ab49ce2d20faff66e8b42040e6e37cb33810313cf8903d",
+      "dependencies": [],
+      "kind": "evidence",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ]
+    },
+    {
+      "id": "res-07b1415d91cce584",
+      "purpose": "Captured validation artifact: runs/build/compiled-example.md",
+      "kind": "evidence",
+      "location": "runs/build/compiled-example.md",
+      "version": "261cdba6577a86d6e3a6aa834786bcd04ebc3586f0d526c5b00bd5b1d1006537",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/demo-evidence.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-02",
+        "check-04",
+        "check-05"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-c9b368d7dbb9fb97",
+      "purpose": "Captured validation artifact: runs/build/demo-evidence.json",
+      "kind": "evidence",
+      "location": "runs/build/demo-evidence.json",
+      "version": "c5af16a4e534e1ff37d74b6a32e7793c956dccb92e3dbd3a50deea9d1faf6109",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/demo-evidence.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-02",
+        "check-04",
+        "check-05"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-7814fc02ad5822a0",
+      "purpose": "Captured validation artifact: runs/build/measurements.json",
+      "kind": "evidence",
+      "location": "runs/build/measurements.json",
+      "version": "098c78fed50f67c44ff7130cf27dbe41ba53f5b9c6a91dc6e5a4475c8bb63bf7",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/demo-evidence.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-02",
+        "check-04",
+        "check-05"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-8dd092b96c9c110e",
+      "replaces": null,
+      "reuse_decision": "Searched existing toolbox and run records; new final review/audit artifact is required to preserve the observed completion evidence.",
+      "location": "runs/build/review-final.md",
+      "purpose": "Final independent read-only review receipt and scope",
+      "version": "3a05a43cb202d13d5d5f26884391873c61c6c7b0cfe29f304e49b1528c6cedc1",
+      "dependencies": [],
+      "kind": "review",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ]
+    },
+    {
+      "id": "res-b4184a5e3cff13ae",
+      "purpose": "Captured validation artifact: runs/build/review-initial.md",
+      "kind": "review",
+      "location": "runs/build/review-initial.md",
+      "version": "63a7f6c21cda9516c107bfb6337782f8021b61b8fa7e9d8ef8fbe939befdc9c5",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-b21e0a02986c606f",
+      "purpose": "Captured validation artifact: runs/build/review.json",
+      "kind": "review",
+      "location": "runs/build/review.json",
+      "version": "cea88bf92af9017dfb5cfffa65e7390e8deb7e0c47c3e9c9cfbc2be7796688aa",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-4af099c8842d7363",
+      "purpose": "Captured validation artifact: runs/build/tests.txt",
+      "kind": "evidence",
+      "location": "runs/build/tests.txt",
+      "version": "3ccc89b2475402d6319af199c5c18ee8b9024da1f807efb565b8223e398b334e",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-8f5df28b2fa26f7c",
+      "purpose": "Captured validation artifact: runs/build/verification.json",
+      "kind": "evidence",
+      "location": "runs/build/verification.json",
+      "version": "ad2488faf204ce96a67b94a30bb067570b5f997e55296aaf8d4b138f551b0745",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/verification.json"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-911ee836b2798f88",
+      "purpose": "Synthetic end-to-end CLI and changed-input reuse evidence generator",
+      "kind": "script",
+      "location": "scripts/demo.py",
+      "version": "ef595dd83a18611617255cf075c0327d6a6c0785f99982d7b695e31251faa25d",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-5dbc88d6e5c3615c",
+        "res-9ef33dd1c593c4ec"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "scripts/demo.py",
+            "sha256": "ef595dd83a18611617255cf075c0327d6a6c0785f99982d7b695e31251faa25d"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-001e61d97d9dee27",
+      "purpose": "Organizer project resource: tests/__init__.py",
+      "kind": "script",
+      "location": "tests/__init__.py",
+      "version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "tests/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-5dbc88d6e5c3615c",
+      "purpose": "Synthetic source fixture generator with reviewer-specified facts",
+      "kind": "script",
+      "location": "tests/fixtures.py",
+      "version": "9b93abf9ae3fa70c2878bd814ae880256e0c3a91ab39d257871f9995efbec8b7",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "tests/fixtures.py",
+            "sha256": "9b93abf9ae3fa70c2878bd814ae880256e0c3a91ab39d257871f9995efbec8b7"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-c15f04202eae11e8",
+      "purpose": "Independent-oracle behavior and regression checks",
+      "kind": "script",
+      "location": "tests/test_organizer.py",
+      "version": "9e16e1cdc7983bfcadbf85cd5f0f4e96c0abfbf522fd6c2edca09dc42c69ebcf",
+      "input_contract": "Typed command arguments or module inputs documented in docs/TOOLS.md; tests/demo use only controlled fixtures.",
+      "output_contract": "Documented bounded result/effects; scripts/demo.py records actual fixture invocations, tests assert independent source facts.",
+      "dependencies": [
+        "res-5dbc88d6e5c3615c",
+        "res-9ef33dd1c593c4ec"
+      ],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/tests.txt",
+          "runs/build/verification.json",
+          "runs/build/review-final.md"
+        ],
+        "bindings": [
+          {
+            "role": "source",
+            "location": "tests/test_organizer.py",
+            "sha256": "9e16e1cdc7983bfcadbf85cd5f0f4e96c0abfbf522fd6c2edca09dc42c69ebcf"
+          }
+        ]
+      },
+      "used_by": [
+        "step-03",
+        "step-04",
+        "step-05",
+        "check-01",
+        "check-02",
+        "check-03",
+        "check-04",
+        "check-05",
+        "check-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "res-4b688c0b3438d69b",
+      "purpose": "Authoritative inventory of durable project resources",
+      "kind": "index",
+      "location": "toolbox/index.json",
+      "version": "1.0.1-public",
+      "input_contract": "Not applicable: passive document, configuration template or recorded evidence; execution contracts live in docs/TOOLS.md.",
+      "output_contract": "Reference/configuration/evidence for the linked steps; presence alone neither executes a job nor grants source access.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Current artifact readback and corresponding independent review/fixture evidence; inventory entries inspected for purpose, contract, existence and version.",
+        "evidence": [
+          "runs/build/review-final.md"
+        ],
+        "bindings": []
+      },
+      "used_by": [
+        "step-01",
+        "step-06",
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "Searched existing project and installed Agent Forge templates; initial workspace contained only prompt/checkpoint. New task-specific implementation/evidence; existing prompt/handoff preserved."
+    },
+    {
+      "id": "public-release-provenance",
+      "purpose": "Public snapshot boundaries and historical evidence redaction",
+      "kind": "reference",
+      "location": "PUBLICATION.md",
+      "version": "1da1634ebc9028c02c5c436021bfe5939e09eb69b0706b792f3af174f1e7def1",
+      "input_contract": "Not applicable: passive publication note.",
+      "output_contract": "Explains what is public and how historical evidence was redacted.",
+      "dependencies": [],
+      "status": "validated",
+      "validation": {
+        "method": "Publication export inspected; no source data or private handoffs included.",
+        "evidence": [
+          "PUBLICATION.md"
+        ]
+      },
+      "used_by": [
+        "check-07"
+      ],
+      "replaces": null,
+      "reuse_decision": "No existing publication note; created for the explicitly authorized public release."
+    }
+  ]
+}

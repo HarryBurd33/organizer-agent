@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "observed_at": "2026-11-12T07:53:38.986333+00:00",
+  "scope": "Actual package readiness and frozen run-record conformance; behavioral outcomes independently evidenced by tests, demo and reviewer.",
+  "implementation_unchanged_since_verified_snapshot": true,
+  "results": [
+    {
+      "command": [
+        "python3",
+        "/home/example/.agents/skills/agent-forge/scripts/forge.py",
+        "audit",
+        ".",
+        "--ready"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "Structural audit only: does not establish task quality, authority, scheduler registration, external access or absence of all secrets.",
+          "Delegation disabled by an explicit zero bound.",
+          "External references were not fetched; registered statuses require independent host readback."
+        ]
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "/home/example/.agents/skills/agent-forge/scripts/forge.py",
+        "audit-run",
+        ".",
+        "--record",
+        "runs/build/review.json",
+        "--criteria",
+        "acceptance/criteria.json",
+        "--criteria-sha256",
+        "2a467c5b33be80258b3467bb3a9a220bcf78cc6833635ab790aee0ee1cfd6187"
+      ],
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "Run-record conformance only: does not establish a successful task, domain truth, authority, criteria sufficiency or remote evidence validity; external references were not fetched."
+        ]
+      }
+    }
+  ],
+  "publication_note": "Historical synthetic evidence with development paths redacted; measurements/hashes describe the original captured run. See PUBLICATION.md."
+}
