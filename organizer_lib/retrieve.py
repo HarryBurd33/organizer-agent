@@ -2,6 +2,7 @@
 from collections import deque
 import json
 import re
+import unicodedata
 from .common import Fault, encoded
 from .library import open_generation, read_body, source_fresh, inventory, key
 
@@ -25,7 +26,7 @@ def search(c, query, limit=5, offset=0, max_chars=3000, generation=None):
         raise Fault('QUERY', 'Supply 1..1000 characters of search text.')
     if not 0 <= limit <= 50 or offset < 0:
         raise Fault('INPUT', 'Search limit is 0..50; offset is nonnegative.')
-    terms = re.findall(r'\w+', query, flags=re.UNICODE)
+    terms = re.findall(r'\w+', unicodedata.normalize('NFC', query))
     if not terms:
         raise Fault('QUERY', 'Query needs searchable letters or numbers.')
     expr = ' AND '.join('"' + t.replace('"', '""') + '"' for t in terms)
