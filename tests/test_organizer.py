@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unicodedata
 from unittest.mock import patch
 
 from organizer_lib.common import Fault, config_read, encoded, file_hash
@@ -32,6 +33,43 @@ class OrganizerTests(unittest.TestCase):
 
     def build(self):
         return compile_library(self.c)
+
+    def test_search_accepts_canonically_equivalent_accents(self):
+        composed = 'mémoire'
+        decomposed = unicodedata.normalize('NFD', composed)
+        normal = self.root / 'composed.txt'
+        alternate = self.root / 'decomposed.txt'
+        normal.write_text(composed, encoding='utf-8')
+        alternate.write_text(decomposed, encoding='utf-8')
+        self.build()
+        result = search(self.c, composed)
+        self.assertEqual({row['path'] for row in result['results']}, {normal.name, alternate.name})
+        self.assertEqual(search(self.c, decomposed), result)
+        self.assertEqual(alternate.read_bytes(), decomposed.encode('utf-8'))
+
+    def test_exact_budget_returns_complete_final_section(self):
+        (self.root / 'solo.txt').write_text('UniqueExactFit ' + 'a' * 230)
+        self.build()
+        ident = search(self.c, 'UniqueExactFit')['results'][0]['id']
+        full = read_section(self.c, ident)
+        self.assertTrue(full['complete'])
+        self.assertEqual(read_section(self.c, ident, max_chars=len(encoded(full))), full)
+
+    def test_oversized_section_serializes_only_bounded_proposals(self):
+        (self.root / 'large.txt').write_text('UniqueLargeSection ' + 'a' * 4096)
+        self.build()
+        ident = search(self.c, 'UniqueLargeSection')['results'][0]['id']
+        cap = 1000
+
+        def encode_with_bound(proposal):
+            self.assertTrue(all(len(entry['content']) <= cap for entry in proposal['sections']))
+            return encoded(proposal)
+
+        with patch('organizer_lib.retrieve.encoded', side_effect=encode_with_bound):
+            page = read_section(self.c, ident, max_chars=cap)
+        self.assertLessEqual(len(encoded(page)), cap)
+        self.assertTrue(page['sections'][0]['content'])
+        self.assertIsNotNone(page['next_cursor'])
 
     def snapshot(self):
         result={}
