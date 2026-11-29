@@ -107,7 +107,17 @@ def read_section(c, ident, max_chars=6000, generation=None, cursor=None):
                 return dict(result, sections=result['sections']+[entry],
                             bundle_end=done, complete=done and not cursor and not unresolved,
                             next_cursor=None if done else f'{gid}:{ident}:{next_index}:{next_char}')
-            lo, hi, best = 0, len(body)-char, None
+            # Finishing a section shortens its cursor, especially at the end of
+            # the bundle. Only the partial-section proposals grow monotonically.
+            remaining = len(body) - char
+            # JSON string encoding cannot shorten the content itself.
+            if remaining <= cap:
+                complete = proposal(remaining)
+                if len(encoded(complete)) <= cap:
+                    result = complete
+                    index, char = index+1, 0
+                    continue
+            lo, hi, best = 0, min(remaining - 1, cap), None
             while lo <= hi:
                 n = (lo+hi)//2
                 candidate = proposal(n)
@@ -115,14 +125,12 @@ def read_section(c, ident, max_chars=6000, generation=None, cursor=None):
                     best, lo = candidate, n+1
                 else:
                     hi = n-1
-            if best is None or (body[char:] and best['sections'][-1]['end_char'] == char):
+            if best is None or best['sections'][-1]['end_char'] == char:
                 if not result['sections']:
                     raise Fault('BUDGET_TOO_SMALL', 'Section metadata plus content cannot fit; raise max_chars.')
                 break
             result = best
-            if result['bundle_end'] or not result['sections'][-1]['section_end']:
-                break
-            index, char = index+1, 0
+            break
         return result
     finally:
         db.close()
