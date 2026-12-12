@@ -1,4 +1,4 @@
-# Organizer operating playbook — 1.0.2
+# Organizer operating playbook — 1.0.3
 
 ## Method and scope
 
@@ -106,3 +106,5 @@ Initial build verification and review records are in runs/build/. Reusable corre
 - Final fragment review: a prerequisite heading includes its nested subsection subtree. Fetch the subtree through the next same/lower heading, not just its first paragraph. Regression includes SAFETY-NESTED-761; compiler version 1.0.1 invalidates old graphs so compile cannot silently return unchanged after this fix.
 
 - First real skill-library run: JavaScript module/CommonJS and VBA source extensions were readable text but unrecognized; version1.0.2 adds `.mjs`, `.cjs` and `.bas` without executing them. Markdown dependency detection now operates only on Markdown prose, excluding fenced/inline code across section boundaries. Otherwise code expressions such as `handlers[name](args)` create false missing dependencies. The regression verifies exact script text, a long fenced example and a genuine reference in the same document. If live sources change during a run, preserve the first inventory, record the observed change, and take a fresh baseline before recompiling; never rewrite the original evidence to claim nothing changed.
+
+- Escaped Markdown links omitted available dependencies when percent decoding turned filename characters into URL delimiters. Version 1.0.3 splits the link before decoding its path and heading fragment. Run `compile` to refresh an existing library, then use the returned generation for retrieval. The regression checks escaped filenames, heading subtrees, the source-root boundary and an upgrade with unchanged source bytes. See [v1.0.3 fixture evidence](runs/releases/1.0.3.json).

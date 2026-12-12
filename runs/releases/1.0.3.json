@@ -1,0 +1,53 @@
+{
+  "version": "1.0.3",
+  "status": "passed",
+  "observed_at": "2026-12-12T00:33:04.714566+00:00",
+  "changes": [
+    "Split Markdown link targets before percent decoding path and fragment components.",
+    "Rebuild dependencies on the first compile with the new version, reusing unchanged source extractions.",
+    "Refresh Toolbox hashes and inventory the existing offline CI workflow."
+  ],
+  "validation": {
+    "command": "python -B -m unittest discover -v",
+    "working_tree": "public source checkout with synthetic fixtures",
+    "python": "3.15.0",
+    "pypdf": "7.0.0",
+    "exit_code": 0,
+    "tests_passed": 16,
+    "regression_before_fix": {
+      "tests_failed": 2,
+      "observations": [
+        "Available hash and question-mark filenames were reported as unresolved dependencies.",
+        "A compile with unchanged inputs retained the prior generation."
+      ]
+    },
+    "regression_after_fix": [
+      "Escaped filenames, percent escapes decoded once, and heading subtree retrieval passed.",
+      "Encoded source-root traversal remained unresolved.",
+      "Recompile refreshed a synthetic older generation, reused extractions, and preserved source bytes and stable section IDs."
+    ],
+    "demo": {
+      "command": "python -B scripts/demo.py --output NEW_TEMP_FIXTURE_DIRECTORY",
+      "exit_code": 0,
+      "cli_events": 11,
+      "repeat_status": "unchanged",
+      "changed_input_created_new_generation": true
+    },
+    "source_sha256": {
+      ".github/workflows/offline-tests.yml": "f00e9729d7226bd9af37ac97d3da3f199ac02cd4501eacc2a9a3a7c960735456",
+      "organizer.py": "b72cdcb041f9839b0f979c16bfe0e164795f5b529848af40fa77462017ae08d1",
+      "organizer_lib/__init__.py": "07efcab67f549719a8ce8fd13fb6d4293da87d2ecf7f260aa22841aa2bbf70db",
+      "organizer_lib/cli.py": "f1ee540a1dbc8241d10fa638ffe760d2b50bf5c90a35790ba1b35c52fefab51d",
+      "organizer_lib/common.py": "0c4345d90de711f1c554de7df8f208bbb901a2361b4851452778fc4d16f408bd",
+      "organizer_lib/extract.py": "9620b5ed82c64a7e4943853301992b38a845a5042e57eb47989b1392fc1d6114",
+      "organizer_lib/library.py": "8f9fd5c4e197888af90011a638edccd05f0d7cfa9cd9675a41441d939e1e8958",
+      "organizer_lib/retrieve.py": "044b25241aaad1e477b1cefd23c43943bd29d40595485e8d23a79fc9dda3348e",
+      "scripts/demo.py": "ef595dd83a18611617255cf075c0327d6a6c0785f99982d7b695e31251faa25d",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/fixtures.py": "9b93abf9ae3fa70c2878bd814ae880256e0c3a91ab39d257871f9995efbec8b7",
+      "tests/test_organizer.py": "dcf182627a94189bc055530778179b72a57bef23760494328bdda310fd855fc9"
+    }
+  },
+  "review_scope": "Local fixture run and source readback for this change. Prior release and independent build evidence retain their original scope.",
+  "corpus_privacy": "Synthetic fixtures only. No user corpus, compiled library, or private run data is included."
+}

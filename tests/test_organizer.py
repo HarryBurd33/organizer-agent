@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import unicodedata
 from unittest.mock import patch
+from urllib.parse import unquote
 
 from organizer_lib.common import Fault, config_read, encoded, file_hash
 from organizer_lib.extract import extract
@@ -239,6 +240,80 @@ class OrganizerTests(unittest.TestCase):
         self.assertEqual(search(self.c,'ORIGINAL-STEP-222')['results'][0]['id'],old_id)
         self.assertIn('ORIGINAL-STEP-222',encoded(read_section(self.c,old_id)))
         self.assertNotIn('INSERTED-STEP-333',encoded(read_section(self.c,old_id)))
+
+    def test_percent_escaped_markdown_paths_keep_filename_delimiters(self):
+        folder = self.root / 'edges'
+        guide = (
+            '# Escaped filename guide\n'
+            '[Hash](hash%23notes.md)\n'
+            '[Question](query%3Fnotes.md?view=short#pr%C3%A9cautions)\n'
+            '[Space](part%20list.md)\n'
+            '[Literal escape](literal%2523.md)\n'
+            '## Outside the source\n'
+            '[Traversal](%2E%2E/%2E%2E/outside.txt)\n'
+        )
+        fixtures = {
+            'escape-guide.md': guide,
+            'hash#notes.md': '# Hash reference\nHASH-FILENAME-814\n',
+            'query?notes.md': (
+                '# Query reference\n'
+                '## Précautions\nQUERY-ANCHOR-237\n'
+                '### Equipment\nQUERY-NESTED-126\n'
+                '## Unrelated\nUNLINKED-SIBLING-641\n'
+            ),
+            'part list.md': '# Parts\nSPACE-FILENAME-623\n',
+            'literal%23.md': '# Literal percent escape\nDECODE-ONCE-962\n',
+        }
+        for name, body in fixtures.items():
+            (folder / name).write_text(body, encoding='utf-8')
+        original = self.snapshot()
+        self.build()
+        results = search(self.c, 'Escaped filename guide')['results']
+        guide_id = next(row['id'] for row in results if row['path'] == 'edges/escape-guide.md')
+        result = read_section(self.c, guide_id, max_chars=12000)
+        self.assertTrue(result['complete'], result['unresolved_dependencies'])
+        self.assertEqual(result['unresolved_dependencies'], [])
+        body = ''.join(part['content'] for part in result['sections'])
+        for marker in ('HASH-FILENAME-814', 'QUERY-ANCHOR-237', 'QUERY-NESTED-126',
+                       'SPACE-FILENAME-623', 'DECODE-ONCE-962'):
+            self.assertIn(marker, body)
+        self.assertNotIn('UNLINKED-SIBLING-641', body)
+        outside = search(self.c, 'Outside the source')['results']
+        outside_id = next(row['id'] for row in outside if row['title'] == 'Outside the source')
+        self.assertEqual(
+            read_section(self.c, outside_id)['unresolved_dependencies'],
+            ['outside_allowlist:%2E%2E/%2E%2E/outside.txt'],
+        )
+        self.assertEqual(self.snapshot(), original)
+
+    def test_recompile_repairs_previous_link_index_without_source_edits(self):
+        folder = self.root / 'edges'
+        (folder / 'legacy-escaped.md').write_text(
+            '# Legacy escaped guide\n[Notes](legacy%23notes.md)\n', encoding='utf-8'
+        )
+        (folder / 'legacy#notes.md').write_text('# Recovered target\nFIXED-LINK-282\n', encoding='utf-8')
+        original = self.snapshot()
+
+        def legacy_resolver(config, sections, file_sections):
+            # Emulate the old decode-before-split behavior in the synthetic generation.
+            for section in sections:
+                section['links'] = [unquote(link) for link in section['links']]
+            resolve_dependencies(config, sections, file_sections)
+
+        with patch('organizer_lib.library.__version__', '1.0.2'), \
+                patch('organizer_lib.library.resolve_dependencies', side_effect=legacy_resolver):
+            before = self.build()
+        guide_id = search(self.c, 'Legacy escaped guide')['results'][0]['id']
+        self.assertFalse(read_section(self.c, guide_id)['complete'])
+        after = self.build()
+        self.assertNotEqual(before['generation'], after['generation'])
+        self.assertGreater(after['reused_extractions'], 0)
+        self.assertEqual(search(self.c, 'Legacy escaped guide')['results'][0]['id'], guide_id)
+        bundle = read_section(self.c, guide_id)
+        self.assertTrue(bundle['complete'])
+        self.assertIn('FIXED-LINK-282', encoded(bundle))
+        self.assertEqual(self.build()['status'], 'unchanged')
+        self.assertEqual(self.snapshot(), original)
 
     def test_malformed_config_and_inventory_pagination(self):
         original=json.loads(self.path.read_text())
