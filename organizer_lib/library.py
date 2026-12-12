@@ -211,7 +211,7 @@ def resolve_dependencies(c, sections, file_sections):
     for s in sections:
         refs = list(c.get('dependencies', {}).get(s['source'] + ':' + s['path'], []))
         for link in s['links']:
-            link = unquote(link.strip('<>'))
+            link = link.strip('<>')
             try:
                 parsed = urlsplit(link)
             except ValueError:
@@ -219,18 +219,22 @@ def resolve_dependencies(c, sections, file_sections):
                 continue
             if parsed.scheme or parsed.netloc:
                 continue
-            target = Path(os.path.normpath(str(PurePosixPath(s['path']).parent / parsed.path))) if parsed.path else Path(s['path'])
+            # Decode components after splitting so escaped filename characters
+            # do not become query or fragment delimiters.
+            path = unquote(parsed.path)
+            fragment = unquote(parsed.fragment)
+            target = Path(os.path.normpath(str(PurePosixPath(s['path']).parent / path))) if path else Path(s['path'])
             if target.is_absolute() or '..' in target.parts:
                 s['unresolved_dependencies'].append('outside_allowlist:' + link)
             else:
                 ref = s['source'] + ':' + target.as_posix()
-                if parsed.fragment:
-                    deps = file_anchors.get((ref,parsed.fragment))
+                if fragment:
+                    deps = file_anchors.get((ref, fragment))
                     if deps:
                         s['dependencies'].extend(deps)
                     else:
-                        s['unresolved_dependencies'].append(ref+'#'+parsed.fragment)
-                elif parsed.path:
+                        s['unresolved_dependencies'].append(ref+'#'+fragment)
+                elif path:
                     refs.append(ref)
         for ref in refs:
             dep = file_sections.get(ref)

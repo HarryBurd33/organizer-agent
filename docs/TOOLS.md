@@ -1,4 +1,4 @@
-# Local tool contract — 1.0.2
+# Local tool contract — 1.0.3
 
 Common invocation: `.venv/bin/python organizer.py --config CONFIG COMMAND`. CONFIG is a required JSON path; relative source/library paths resolve against its directory. `sources` is a nonempty list of unique lowercase IDs and existing, nonoverlapping directories. `library` is a separate path; existing nonempty directories without the organizer marker are refused. `topics` contains unique IDs/titles and rules `{source,glob}` using case-sensitive Python fnmatch over relative POSIX paths. `*` can cross directory separators. Multiple matches are unresolved. `dependencies` maps `source:relative/path` to lists of such references. `exclude` contains relative glob patterns. See organizer.example.json for all limits and defaults. Do not put credentials in configuration.
 
@@ -26,3 +26,5 @@ DOCX extraction uses standard-library ZIP/XML with expanded-size bounds and reje
 UTF-8 script text includes `.mjs`, `.cjs` and `.bas`; these files are preserved without execution. Automatic relative-link dependencies are read only from Markdown prose, excluding inline and fenced code. This is a conservative inline-link reader, not a complete Markdown parser.
 
 Validation: tests/test_organizer.py exercises real command errors, source/dependency identity, cursors/limits, stale files and writer overlap. scripts/demo.py captures representative and changed-input invocations. Historical version1.0.1 independent review and build results live under runs/build/. The version1.0.2 regression record is runs/releases/1.0.2.json.
+
+Markdown dependency paths can use percent escapes for filename characters such as `%23` for `#` and `%3F` for `?`. The compiler resolves the decoded path inside the source root and uses an explicit heading fragment to select its subtree. Run `compile` with version 1.0.3 to refresh an older library. [Fixture verification](../runs/releases/1.0.3.json)
